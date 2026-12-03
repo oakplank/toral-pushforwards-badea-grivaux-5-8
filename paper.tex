@@ -1,0 +1,529 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1.02in,top=.88in,bottom=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors={blue!48!black},bookmarks=false,
+  pdftitle={Generic failure of Haar convergence for toral pushforwards},
+  pdfauthor={Jacob Branch}]{hyperref}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\PA}{\mathcal P_A}
+\newcommand{\id}{\mathrm I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\weak}{\xrightarrow{\mathrm w}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\rest}[2]{#1\!\restriction_{#2}}
+\newcommand{\cl}{\overline}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\setlength{\parskip}{2pt plus .4pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Generic failure of Haar convergence\\[3pt]for toral pushforwards\par}
+\vspace{7pt}
+An answer to Question 5.8 of Badea and Grivaux\par
+\vspace{9pt}
+{\large Jacob Branch}\par
+\vspace{2pt}
+{\small Research preprint \enspace$\cdot$\enspace 2 December 2026}
+\end{center}
+\begin{abstract}
+Let \(A,B\) be nonsingular integer matrices acting on a torus.
+For a residual set of \(A\)-invariant probabilities \(\mu\), the measure
+\(\mu\) has no atoms and the individual pushforwards \((B^n)_*\mu\)
+fail to converge weakly to Haar probability. The matrices may have common
+determinant factors and may fail to commute. The proof uses a connected
+subtorus whose invariant probabilities admit periodic approximations with
+prescribed primes excluded from their denominators. A bound on visits near
+zero shows why it suffices to approximate the part of a measure on this
+subtorus, even when \(A\) has a nontrivial Jordan block at a root of unity.
+\end{abstract}
+
+\section{The question}
+Write \(T=\T^d=\R^d/\Z^d\), with normalized Haar probability \(m\).
+Use the sup metric induced by distance to the nearest integer on each circle.
+Write \(D_r\) for its open ball of radius \(r\) about zero.
+An integer matrix acts on column vectors modulo \(\Z^d\).
+For a Borel probability \(\mu\), \(A_*\mu(E)=\mu(A^{-1}E)\).
+Give \(\PA=\{\mu:A_*\mu=\mu\}\) the weak topology of convergence of integrals
+of continuous functions on \(T\). A set is residual if it contains an
+intersection of countably many dense open sets.
+\begin{theorem}\label{thm:main}
+For \(d\ge2\) and every \(A,B\in M_d(\Z)\) with \(\det A\det B\ne0\), the set
+\[
+ \big\{\mu\in\PA:\ \mu(\{x\})=0\ \text{for every }x\in T,\quad
+              (B^n)_*\mu\ \text{fails to converge weakly to }m\big\}
+\]
+is residual in \(\PA\).
+\end{theorem}
+Badea and Grivaux asked this in \cite[Question 5.8, p.~29]{BG}.
+Their Theorem~1.8 on p.~7 proves it when \(A\) is diagonalizable over
+\(\mathbb C\), its eigenvalues lie off the unit circle, and either the two
+determinants are coprime or \(A\) is upper or lower triangular.
+The conclusion concerns individual times. Their Question~5.9 asks about
+Cesàro averages, which need a separate argument. For fixed \(A\), intersecting
+the residual sets gives the conclusion simultaneously for all admissible \(B\),
+since there are only countably many such matrices.
+
+The proof looks for a single small ball that carries excess mass at
+arbitrarily late times. A rational grid with denominator coprime to
+\(\det B\) returns pointwise under some power of \(B\). Such grids may
+approximate only part of an invariant law. We isolate that part by
+estimating visits to the ball in each neutral direction of \(A\).
+The local argument builds on the periodic-measure and category methods
+of Badea--Grivaux and Boyle--Lind. Section~\ref{sec:credit} identifies
+the cases in which Yaari's theorems already supply the approximation.
+
+\newpage
+\section{A fixed weak test in each open set}\label{sec:category}
+For \(q\ge1\), let \(T[q]=\{x\in T:qx=0\}\). Call the grid admissible if
+\(\gcd(q,|\det B|)=1\). The adjugate identity makes \(B\) invertible modulo
+\(q\), so a positive power of \(B\) fixes every point of \(T[q]\).
+All multiples of that power do the same. We use the following two properties
+of a closed forward \(A\)-invariant subtorus \(H\).
+\begin{enumerate}
+\item[(i)] Every invariant probability on \(H\) is a weak limit of invariant
+probabilities each supported on \(H\cap T[q]\) for some admissible \(q\).
+\item[(ii)] \(\displaystyle\lim_{r\downarrow0}\sup_{\mu\in\PA}
+                         \mu(D_r\setminus H)=0.\)
+\end{enumerate}
+Here and below a pushforward under \(B^n\) takes values in the full probability
+space \(\Pp(T)\). Commutation with \(A\) is unnecessary.
+
+\begin{lemma}\label{lem:local}
+Properties \textup{(i)} and \textup{(ii)} imply that failure of weak convergence
+to \(m\) is residual in \(\PA\).
+\end{lemma}
+\begin{proof}
+Let \(O\) be nonempty and open in \(\PA\), and take \(\eta\in O\).
+Choose rational \(0<t<1\) small enough that \((1-t)\eta+t\delta_0\in O\).
+Choose a positive rational \(r\) such that both the bound in (ii) at \(r\)
+and \(m(\cl D_{2r})\) are less than \(t/8\). Then
+\(V=O\cap\{\nu:\nu(D_r)>t/2\}\) is nonempty and open.
+The mass of an open set is lower semicontinuous in the weak topology.
+Every \(\nu\in V\) satisfies \(\nu(H\cap D_r)>3t/8\).
+
+Fix any nonempty open \(W\subset V\) and any \(\nu\in W\).
+The restrictions \(\rest{\nu}{H}\) and \(\rest{\nu}{T\setminus H}\)
+are invariant. Indeed, \(H\subset A^{-1}H\) and
+\(\nu(A^{-1}H\setminus H)=0\) by invariance. Thus
+\(A^{-1}(E\cap H)\) and \(A^{-1}E\cap H\) agree up to \(\nu\)-null sets
+for every Borel \(E\). Apply (i) to the normalized first restriction, restore
+its mass and add the second restriction. This approximates \(\nu\) by
+invariant probabilities. Lower semicontinuity on the first restriction
+gives an approximant \(\sigma\in W\) whose admissible-grid part gives
+\(D_r\) mass greater than \(t/3\). Arbitrarily large powers of \(B\) fix this
+entire grid in \(T\), even if \(B(H)\ne H\).
+
+Index by \(i=(r,t)\) all rational pairs as above for which
+\(m(\cl D_{2r})<t/8\). In \(\Pp(T)\), put \(G_i=\{\rho:\rho(D_r)>t/4\}\).
+This is open, and \(m\notin\cl G_i\) because the open neighborhood
+\(\{\rho:\rho(\cl D_{2r})<t/4\}\) of \(m\) misses \(G_i\).
+For \(N\ge1\) let \(L_{i,N}=\bigcup_{n\ge N}\{\nu\in\PA:(B^n)_*\nu\in G_i\}\).
+This is open by continuity. The same \(i\) works throughout \(V\): every
+\(W\) above meets \(L_{i,N}\) for all \(N\). Hence, with
+\(U_i=\operatorname{int}_{\PA}\bigcap_N\cl L_{i,N}\), the union of the \(U_i\)
+is dense open. Each \(L_{i,N}\cup(\PA\setminus\cl L_{i,N})\) is also dense open.
+Intersect these countably many sets with \(\bigcup_i U_i\). Each resulting
+\(\mu\) belongs to some \(U_i\) and hence to every \(L_{i,N}\) for that \(i\).
+Its pushforwards visit \(G_i\) infinitely often. The space \(\PA\) is Baire:
+it is the closed fixed set of the continuous map \(A_*\) in the compact
+metrizable space \(\Pp(T)\).
+\end{proof}
+
+\section{The subtorus and the visit estimate}\label{sec:neutral}
+The rational primary decomposition of \(A\) separates its cyclotomic factors
+from all other irreducible factors, with their multiplicities. Write
+\(\R^d=E_c\oplus E_o\) for the resulting rational invariant subspaces.
+The eigenvalues on \(E_c\) are roots of unity. Quotient \(T\) by the subtorus
+from \(E_o\), and denote the projection by \(\pi:T\to Y\).
+Choose \(h\ge1\) divisible by the orders of all the roots of unity
+(take \(h=1\) if there are none).
+The map induced by \(S=A^h\) on \(Y\) is \(U=\id+\Delta\), with
+\(\Delta^d=0\). Set
+\[
+                 K=\ker(\Delta\pi),\qquad H=K^0,
+\]
+where \(K^0\) is the connected component of zero.
+In lattice coordinates \(\Delta\pi\) is an integer matrix. Its Smith normal
+form shows that \(K/H\) is finite. In particular \(D_r\) misses all the
+other components for sufficiently small \(r\). Both \(K\) and \(H\) are
+forward \(A\)-invariant. The tangent space of \(H\) is
+\[
+                  E_o\oplus\ker\big((A^h-\id)|_{E_c}\big),
+\]
+since the real quotient is an isomorphism on \(E_c\).
+Thus the restriction to \(H\) is nonsingular, maps \(H\) onto \(H\), and
+has finite order on its cyclotomic subspace. This uses no splitting of the
+integer lattice.
+
+\begin{lemma}\label{lem:visits}
+The subtorus \(H\) satisfies property \textup{(ii)}.
+\end{lemma}
+\begin{proof}
+Fix \(M\ge2\). Choose coordinates on \(Y\) and let \(D\ge1\) bound the
+Lipschitz constants of \(\Delta^j\pi\), \(0\le j\le d\). Choose \(r>0\)
+small enough that \(D_r\cap(K\setminus H)=\varnothing\) and
+\(\delta=Dr<1/(8M)\). The case \(K=T\) is immediate since \(T\) is connected.
+For \(x\notin K\), let \(j\ge1\) be the largest integer for which
+\(z=\Delta^j\pi(x)\ne0\). Take the first coordinate \(\ell\) with
+\(z_\ell\ne0\), set \(s=\norm{z_\ell}_{\T}\), and put
+\(a=(\Delta^{j-1}\pi(x))_\ell\). Under each step of \(S\), \(z\) stays
+fixed and \(a\) increases by \(z_\ell\).
+Indeed, \(\Delta^j U=(\id+\Delta)\Delta^j\) and
+\(\Delta z=0\). The invertibility of \(U\), with inverse the finite geometric
+sum in \(-\Delta\), gives the same strata under inverse images.
+A visit to \(D_r\) requires \(s\le\delta\) and \(\norm a_{\T}\le\delta\).
+
+For \(0<s\le\delta\), let \(b=\lceil3\delta/s\rceil\). Then
+\(3\delta\le bs\le4\delta\). Partition these points by \(j,\ell,b\).
+The resulting countably many Borel sets \(C\) satisfy \(S^{-1}C=C\).
+For each \(C\), the inverse images of \(C\cap D_r\) at times
+\(0,b,\ldots,(M-1)b\) are disjoint. Two visits would put two values of \(a\)
+in the radius-\(\delta\) arc, while their circle distance is \(kbs\) for some
+\(1\le k<M\). Indeed \(kbs<1/2\), and \(kbs>2\delta\). All these inverse
+images lie in \(C\) and have the same mass for every \(\mu\in\PA\), since
+\(S_*\mu=\mu\). Thus \(M\mu(C\cap D_r)\le\mu(C)\). Summing over \(C\)
+gives \(\mu(D_r\setminus H)\le1/M\). This holds for all smaller radii too.
+\end{proof}
+
+\section{Periodic approximation with primes excluded}\label{sec:round}
+Use coordinates on a torus \(\T^e\) with any integral lattice basis.
+We first treat an integer matrix \(C\) with no root-of-unity eigenvalue.
+\begin{prop}\label{prop:trace}
+Suppose \(e\ge1\), \(\det C\ne0\), and \(C\) has no root-of-unity
+eigenvalue. For every finite set \(P\) of primes
+there are periods \(N\to\infty\), integers \(q_N\) divisible by no prime in
+\(P\), and Borel choices \(z_N(x)\in\T^e[q_N]\) such that \(C^Nz_N(x)=z_N(x)\)
+and
+\begin{equation}\label{eq:middle}
+ \sup_{x,\ \sqrt N\le j\le N-\sqrt N}
+      d(C^jz_N(x),C^jx)\ \longrightarrow\ 0 .
+\end{equation}
+\end{prop}
+\begin{proof}
+Let \(q=\prod_{p\in P}p\) (the empty product is 1) and \(L=(q^e)!\).
+For \(N=1+Lk\), let \(P_N=\id+C+\cdots+C^{N-1}\).
+It is invertible modulo \(q\). In fact, if \(P_Nx=0\) in
+\((\Z/q\Z)^e\), then \((C^N-\id)x=0\). The least period of \(x\) divides
+\(N\) and, being at most \(q^e\), divides \(L\). Thus \(Cx=x\), and
+\(P_Nx=Nx=x\) since \(q\mid L\). This proves injectivity on a finite set.
+For \(q=1\) the congruence condition is empty. Since
+\(C^N-\id=(C-\id)P_N\), we have
+\[
+          |\det(C^N-\id)|=c\,q_N,\qquad \gcd(q_N,q)=1,
+\]
+where \(c\) is the full \(P\)-part of \(|\det(C-\id)|\).
+In particular \(c\) is fixed. \(C\) may be singular modulo the excluded primes.
+
+Split the real generalized eigenspaces into the stable part
+(\(|\lambda|<1\)), the unstable part (\(|\lambda|>1\)) and the central part
+\(Z\) (\(|\lambda|=1\)). Write \(E\) for the sum of the first two.
+Pass to a subsequence of \(N=1+Lk\) on which \(\lambda^N\to\lambda\)
+simultaneously for all eigenvalues on \(Z\). To see this, positive powers of
+the tuple \((\lambda^L)_\lambda\) approach the identity at arbitrarily late
+times. Take differences of far-apart indices in a convergent subsequence of
+its powers. Every such \(\lambda\ne1\), so the determinant of
+\((C^N-\id)|_Z\) stays bounded away from zero.
+The Jordan formula bounds \(C^j|_Z\) polynomially for \(0\le j\le N\).
+The adjugate formula therefore gives
+\[
+              \norm{C^j(C^N-\id)^{-1}|_Z}\le K_0 N^a
+\]
+for fixed \(K_0,a\). On the stable part use
+\(-C^j(\id-C^N)^{-1}\), and on the unstable part use
+\(C^{j-N}(\id-C^{-N})^{-1}\). Each inverse in parentheses stays bounded.
+Stable forward powers and unstable backward powers decay exponentially,
+including any polynomial factors from Jordan blocks. Hence the norm on \(E\)
+is at most \(K_1\exp(-\gamma\sqrt N)\) throughout the window
+in \eqref{eq:middle}, with fixed \(K_1,\gamma>0\).
+
+Choose one \(k_0\ge1\) with \(|\lambda^{k_0}-1|<1/2\) on \(Z\) by the same
+compactness argument. If \(Z=0\), use \(k_0=1\).
+The integral matrix \(J=C^{k_0}-\id\) is invertible over \(\R\).
+By the Jordan formula, \(\norm{J^u|_Z}\le K_2(3/4)^u\): the larger base
+absorbs the polynomial factors. On the whole space \(\norm{J^u}\le R^u\)
+for some \(R\ge1\).
+
+Lift \(x\) to the half-open unit cube, write \(t=(C^N-\id)x\), and put
+\(u=\lfloor N^{1/3}\rfloor\). Round in the lattice with basis \(cJ^u\):
+\[
+         w=cJ^u\operatorname{round}\big((cJ^u)^{-1}t\big),\qquad
+         z_N(x)=(C^N-\id)^{-1}w\bmod\Z^e .
+\]
+Use coordinatewise nearest integers and a fixed tie rule. This choice is
+Borel. The difference \(w-t=cJ^u b\) has \(\norm b_\infty\le1/2\).
+The fixed projections onto \(E,Z\) commute with \(J\), so the two parts of
+\(w-t\) have norms \(O(R^u)\) and \(O((3/4)^u)\), respectively.
+Since \(w\in c\Z^e\), the adjugate formula puts \(z_N(x)\) on the
+\(q_N\)-grid. Also \(C^Nz_N(x)=z_N(x)\). The lifted orbit error is
+\(C^j(C^N-\id)^{-1}(w-t)\). In the middle window its norm is at most
+\[
+        O\!\left(e^{-\gamma\sqrt N}R^u+N^a(3/4)^u\right)=o(1)
+\]
+uniformly in \(x\). This proves \eqref{eq:middle}.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+Let \(C\) be a nonsingular integer torus endomorphism whose restriction to
+its cyclotomic subspace has finite order. Given a finite set \(P\) of primes,
+every \(C\)-invariant probability is a weak limit of \(C\)-invariant
+probabilities on grids with orders prime to \(P\).
+\end{lemma}
+\begin{proof}
+Intersect the integral lattice with each rational primary subspace, cyclotomic
+and complementary. Their sum has finite index in the original lattice.
+Addition gives a finite covering homomorphism \(T_0\times T_1\to T\)
+intertwining \(C_0\times C_1\) with \(C\). It sends \(q\)-torsion to
+\(q\)-torsion. To choose lifts measurably, take a half-open fundamental
+cube for the original lattice and split each of its points in real
+coordinates before reducing in the two factor tori.
+
+On \(T_0\), round to grids of increasing order prime to \(P\).
+Since \(C_0^h=\id\) for some \(h\), the error tends uniformly to zero
+under all powers of \(C_0\). On \(T_1\) apply Proposition~\ref{prop:trace}
+to \(C_1^h\), which has no root-of-unity eigenvalue. The projected point
+\(y_N(x)\) is fixed by \(C^{hN}\). The least common multiple of the two
+grid orders is prime to \(P\) and kills every \(y_N(x)\).
+At time \(hj+i\), \(0\le i<h\), apply the Lipschitz map \(C_1^i\) to the
+error in \eqref{eq:middle}. Thus \(y_N(x)\) traces \(x\) with uniformly
+vanishing error except for a fraction \(O(N^{-1/2})\) of the \(hN\) times. If \(T_0\) is trivial use \(h=1\).
+If \(T_1\) is trivial, direct grid rounding and averaging the \(h\) iterates
+suffice. The point torus also satisfies the lemma.
+
+For an invariant law \(\mu\), integrate
+\((hN)^{-1}\sum_{j=0}^{hN-1}\delta_{C^jy_N(x)}\) against \(\mu(dx)\).
+This is an invariant probability on one finite grid. Uniform continuity of
+a test \(f\) controls the traced times, and \(2\norm f_\infty\) bounds the
+error at each omitted time. By invariance the original orbit average integrates
+to \(\int f\,d\mu\). This proves convergence for every invariant law.
+\end{proof}
+Apply the lemma on \(H\) with the primes dividing \(\det B\).
+Its inclusion into \(T\) carries \(q\)-torsion into \(T[q]\).
+This proves property (i) and completes the proof of generic nonconvergence.
+
+\section{Removing atoms}\label{sec:atoms}
+\begin{lemma}\label{lem:atoms}
+For a nonsingular integer \(A\), atomless measures form a dense
+\(G_\delta\) in \(\PA\).
+\end{lemma}
+\begin{proof}
+For \(s>0\), the set \(F_s\) of laws having an atom of mass at least \(s\)
+is closed. If \(\mu_i\weak\mu\) with atoms at \(x_i\), pass to
+\(x_i\to x\). Each closed ball of positive radius about \(x\) eventually
+contains \(x_i\). The closed-set inequality for weak limits gives that
+ball \(\mu\)-mass at least \(s\). Shrinking the balls gives \(\mu\{x\}\ge s\).
+
+If \(A\) has a root-of-unity eigenvalue, \(A^h v=v\) for some \(h\ge1\)
+and some nonzero real \(v\). Project normalized length on the short segment
+\([0,tv]\) to \(T\), and average its first \(h\) iterates.
+The resulting law is invariant, is atomless (the images are nonconstant
+segments), and tends to \(\delta_0\) as \(t\downarrow0\). For any
+\(\nu\in\PA\), convolving with these laws gives atomless invariant
+probabilities tending to \(\nu\).
+
+Otherwise use the construction in Proposition~\ref{prop:trace} for \(C=A\)
+and \(P=\varnothing\), hence \(c=1\). Put \(w_N=J^u e_1\ne0\) and
+\(x_N=(A^N-\id)^{-1}w_N\bmod\Z^d\). The orbit error estimate, now with
+the fixed vector \(b=e_1\), shows the real lifts \(A^j(A^N-\id)^{-1}w_N\)
+tend uniformly to zero in the middle window. For large \(N\), \(x_N\ne0\):
+otherwise a middle lift would be an integer vector of norm less than one.
+It would vanish, forcing \(w_N=0\) by invertibility of \(A\) over \(\R\).
+The \(N\)-step orbit laws tend to \(\delta_0\). Their least periods \(p_N\)
+tend to infinity. Indeed, each \(\ker(A^k-\id)\) on \(T\) is finite since
+\(\det(A^k-\id)\ne0\). Bounded least periods along a subsequence would give
+a constant nonzero periodic orbit law along a further subsequence, contrary
+to convergence to \(\delta_0\).
+
+The atom masses of the convolution of \(\nu\) with the uniform law on a
+\(p_N\)-cycle are at most \(1/p_N\): at any point one sums the masses of
+\(p_N\) distinct translated singletons and divides by \(p_N\).
+These convolutions are invariant because \(A\) is a homomorphism. They tend
+to \(\nu\) by continuity of convolution. Consequently each \(F_s\) has
+empty interior. Intersecting the open dense complements of \(F_{1/k}\)
+for \(k\ge1\) proves the lemma.
+\end{proof}
+Intersect this dense \(G_\delta\) with the residual set of
+Lemma~\ref{lem:local} to prove Theorem~\ref{thm:main}.
+
+\paragraph{Why the least period matters.}
+A point fixed by \(A^\ell\) for a prime \(\ell\) can have least period
+one. The inference concerning least periods on p.~25 of \cite{BG}, in the
+proof of Fact~4.5, needs to exclude fixed points. The preceding argument
+provides the required small-atom approximation directly.
+
+\section{Two atomless laws for one pair}\label{sec:example}
+On \(\T^4\), take
+\[
+ A(x,y,z,w)=(x+2y,y+3z,z,2w),\qquad
+ B(x,y,z,w)=(2x,x+2y,y+2z,z+2w).
+\]
+The determinants are \(2\) and \(16\), respectively. The matrices do not
+commute: \(ABe_1=(4,1,0,0)\), whereas \(BAe_1=(2,1,0,0)\).
+Here the quotient \(Y\) has coordinates \(x,y,z\), with
+\(\Delta(x,y,z)=(2y,3z,0)\).
+The group \(K=\{2y=3z=0\}\) has six connected components and
+\(H=\{y=z=0\}\). The vector \(e_1/5\) belongs to \(H\) and its \(B\)-image
+does not. Every law on the first coordinate circle is \(A\)-invariant.
+
+First take \(\lambda\) to be uniform length on that circle.
+Each \((B^n)_*\lambda\) lives on a one-dimensional subtorus, which has
+four-dimensional Haar measure zero. Yet \((B^n)_*\lambda\weak m\).
+For \(k\in\Z^4\), integration of \(e^{2\pi i k\cdot x}\) against this
+pushforward gives one if \(k\cdot B^n e_1=0\) and zero otherwise. With
+\(k=(k_0,k_1,k_2,k_3)\), the binomial expansion yields
+\[
+             2^{-n}k\cdot B^n e_1
+                =\sum_{i=0}^3 k_i\,2^{-i}\binom ni .
+\]
+For \(k\ne0\) this is a nonzero polynomial in \(n\) of degree at most
+three. Each nonconstant character therefore has integral zero eventually.
+Trigonometric polynomials are uniformly dense in the continuous functions,
+which proves weak convergence.
+
+For a law with the opposite behavior, let \(\xi_j\) be independent fair
+bits and set \(X=\sum_{j\ge1}\xi_j4^{-j}\). On the first circle take
+\(\rho\) to be the equal mixture of the laws of \(X\) and \(2X\).
+The digits determine \(X\) uniquely and each infinite digit string has
+probability zero. Thus \(\rho\) is atomless. Doubling interchanges the two
+laws modulo one since \(4X=\xi_1+\sum_{j\ge1}\xi_{j+1}4^{-j}\).
+The first coordinate of \(B^n(x,0,0,0)\) is \(2^n x\).
+Thus every image of \(\rho\) has the same first marginal, supported on
+\([0,2/3]\). A nonnegative continuous tent supported in \([3/4,1]\)
+with peak one at \(7/8\) has integral zero for every image and \(1/8\)
+for Haar. This single test proves failure of weak convergence.
+
+\paragraph{Why local approximation is needed.}
+Consider also the shear \((x,y)\mapsto(x+y,y)\) on \(\T^2\). Its two-cycle
+at \(y=1/2\) has \(x=0,1/2\). Choose continuous \(g\) with \(g(1/2)=1\)
+and \(g=0\) near zero. The integral of \(g(y)e^{4\pi i x}\) on the two-cycle
+law is one. It is zero for every invariant law on an odd-order grid:
+at \(y\ne0\) the character acquires the factor \(e^{4\pi i y}\ne1\),
+and its sum along each complete orbit vanishes. At \(y=0\) the factor
+\(g(0)\) vanishes. Thus invariant measures on such grids need not be dense
+on the whole torus. Lemma~\ref{lem:local} only uses density on \(H\).
+
+\section{Relation to earlier approximation results}\label{sec:credit}
+Marcus proved density of periodic orbit measures for Haar-ergodic toral
+automorphisms \cite{Marcus}. Yu and Gan obtained periodic orbits converging
+to Haar for ergodic toral endomorphisms \cite{YG}. Yaari proved density of
+finitely supported invariant probabilities for compact metrizable abelian
+group automorphisms with the descending chain condition
+\cite[Theorem~1.1]{Yaari}. His results on solenoids and unipotent automorphisms
+are particularly relevant here. We give two deductions to specify the
+overlap.
+
+\paragraph{Unimodular \(B\).}
+When \(|\det B|=1\), every grid is admissible. The natural extension of
+\(A\) is an automorphism with dual group
+\(\bigcup_{j\ge0}(A^{\mathsf T})^{-j}\Z^d\). The standard basis generates
+this group as a module over the Noetherian ring \(\Z[t,t^{-1}]\), with
+\(t\) acting by \(A^{\mathsf T}\). Ascending chains of invariant submodules
+therefore stabilize, giving the descending chain condition by duality.
+Any invariant law lifts to an invariant law upstairs: lift it through the
+surjective factor map using a Borel section, then take a weak limit of Cesàro
+averages of the lift. Apply Yaari's Theorem~1.1 and project the finite orbit
+laws and their finite mixtures. On the base, points fixed by \(A^n\)
+can be approximated by rational points fixed by \(A^n\): Smith normal form
+gives density of torsion points in \(\ker(A^n-\id)\). Averaging each
+approximation for its original \(n\) iterates preserves convergence.
+This supplies (i) with \(H=T\) for every nonsingular \(A\).
+
+\paragraph{Excluding primes without a cyclotomic factor.}
+Yaari's partial specification estimates also supply the grid density in
+Lemma~\ref{lem:finite} on the factor having no root-of-unity eigenvalue.
+Here are the details of that deduction. Enlarge the excluded prime set \(P\)
+to include all prime divisors of \(\det C\). Let \(R=\Z[P^{-1}]\) and
+\(X=\widehat{R^e}\), the compact group dual to the discrete additive group
+\(R^e\). Restriction of characters gives a surjection \(X\to\T^e\).
+The automorphism dual to \(C^{\mathsf T}\) on \(R^e\) extends the given
+action of \(C\). Take a rational composition series for \(C^{\mathsf T}\)
+and intersect it with \(R^e\). The successive quotients are free \(R\)-modules:
+the intersections are saturated and \(R\) is a principal ideal domain.
+Their induced invertible matrices have irreducible rational characteristic
+polynomials. Dualizing gives a series with solenoid factors of the type
+in \cite[\S5.2]{Yaari}. His Proposition~5.8, which builds on
+\cite[Proposition~3]{Marcus}, traces a prescribed orbit interval by a
+periodic point on each such irreducible factor.
+
+Corollary~5.11 of \cite{Yaari}, applied to the product of these polynomials
+and \(P\cup\{\infty\}\), gives a common set of periods with bounded gaps.
+Propositions~5.7 and~4.5 give partial specification for these periods on the
+factors and then on \(X\). For small \(\eps>0\) and a sufficiently large
+allowed period \(n\), use the single segment \([0,\lfloor n/(1+\eps)\rfloor]\)
+in \cite[Definitions~4.1--4.2]{Yaari}. The tracing point is fixed by the
+\(n\)-th power. It shadows all but an \(O(\eps)\) fraction of the \(n\) times
+within \(\eps\) upstairs. Uniform continuity transfers this to the torus.
+The adjugate identity kills the tracing point by \(|\det(C^n-\id)|\ne0\).
+Multiplication by \(p\in P\) is injective on \(X\), so every such point
+has finite order prime to \(P\). For fixed \(n\) there are only finitely many
+projected candidates, all on one admissible grid. Choose the first satisfying
+the projected tracing test, a Borel condition, then average as in
+Lemma~\ref{lem:finite}. Together with the finite-order factor argument this
+recovers the required density whenever the cyclotomic restriction is of
+finite order. Proposition~\ref{prop:trace} gives a direct middle-window
+bound in ordinary torus coordinates.
+
+Yaari also describes ergodic laws of unipotent toral automorphisms and their
+periodic approximations \cite[Propositions~6.1 and~6.5]{Yaari}. The shear
+in Section~\ref{sec:example} shows how excluding a denominator prime changes
+the density question. Lemma~\ref{lem:visits} supplies a uniform estimate over
+all stationary laws near the identity. This estimate lets one apply the
+approximation result to a part of each measure in an open set.
+
+Boyle and Lind gave a Fourier-free category argument for the classical
+circle case. Lind's March 2026 seminar abstract on their joint work also
+proposed using Yaari's tracing results to extend the method \cite{BL}.
+The abstract specifies the classical case and describes the extension as
+prospective. Historical priority for the full statement is undetermined.
+
+\paragraph{Proof and software.}
+Theorem~\ref{thm:main} has a written proof in Sections
+\ref{sec:category}--\ref{sec:atoms}. The accompanying Lean files check the
+finite-group period arithmetic, the rounding identity, stationary
+visit estimates, restriction of invariant measures, finite grid returns,
+and the category step. The formal nilpotent estimate has a dimension-dependent
+constant, sufficient for the limiting bound. The strongest torus theorem
+in Lean assumes local grid-mass approximation and density of laws with
+uniformly small atoms. The construction of \(H\), spectral estimates, transfer
+of approximations and production of small atoms supply those hypotheses in
+the written proof. Reproducible examples and build commands accompany the
+\href{https://github.com/oakplank/toral-pushforwards-badea-grivaux-5-8}{source files}.
+
+\paragraph{Contributions.}
+Jacob Branch directed the project. OpenAI Codex developed and wrote the
+argument, checked the source statements, produced the Lean and Python
+supplements, and performed a separate review of the deduction and examples.
+This is a GitHub preprint. It has not undergone journal peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BG} C.~Badea and S.~Grivaux,
+\emph{Around Furstenberg's times \(p\), times \(q\) conjecture: times \(p\)-invariant
+measures with some large Fourier coefficients}, Discrete Analysis, 2024:10,
+31 pp. \href{https://discreteanalysisjournal.com/article/124611}{Journal article}.
+\href{https://arxiv.org/pdf/2303.01089\#page=29}{Question 5.8}.
+\bibitem{BL} D.~Lind, \emph{Periodic points and counterexamples to a variant
+of Furstenberg's Conjecture}, seminar on joint work with M.~Boyle,
+University of British Columbia, 12 March 2026.
+\href{https://www.math.ubc.ca/node/4139}{Speaker's abstract}.
+\bibitem{Marcus} B.~Marcus, \emph{A note on periodic points for ergodic toral
+automorphisms}, Monatsh.\ Math.\ \textbf{89} (1980), 121--129.
+\href{https://doi.org/10.1007/BF01476590}{Journal article}.
+\bibitem{Yaari} R.~Yaari, \emph{Density of finitely supported invariant
+measures for automorphisms of compact abelian groups}, Ergodic Theory
+and Dynamical Systems, published online 28 October 2026.
+\href{https://doi.org/10.1017/etds.2026.10388}{Journal article}.
+\href{https://arxiv.org/abs/2507.14113v2}{Author's accepted version}.
+\bibitem{YG} D.~Yu and S.~Gan, \emph{Uniformly distributed periodic orbits of
+endomorphisms on \(n\)-tori}, Frontiers of Mathematics \textbf{20} (2025),
+961--978. \href{https://doi.org/10.1007/s11464-024-0152-z}{Journal article}.
+\end{thebibliography}
+\end{document}

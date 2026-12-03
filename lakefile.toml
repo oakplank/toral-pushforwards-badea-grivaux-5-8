@@ -1,0 +1,13 @@
+name = "bg58"
+version = "1.0.0"
+defaultTargets = ["BG58Supplement"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "BG58Supplement"
+roots = ["ToralKernel", "ToralDeterminant", "ToralRounding", "NeutralVisits", "BG58Residual"]
